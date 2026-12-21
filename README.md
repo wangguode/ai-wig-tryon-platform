@@ -1,7 +1,16 @@
-# AI 假发虚拟试戴全栈平台（AI Hairstyle & Wig Virtual Try-On Platform）
+# AI Wig Virtual Try-On Platform · AI 假发虚拟试戴全栈平台
 
-> **面向高端假发品牌与门店导购场景的 AI 虚拟试戴与三维资产编排系统。**  
-> 包含 **移动端小程序/H5 消费者试戴工作台 + 运营级三层资产管理后台（`ai-hairstyle-mini-program-ui`）** 与 **可插拔多模型路由 Spring Boot 3 后端（`wig-tryon-backend`）**。支持零数据库离线种子演示（`seed` 模式），并可一键接入阿里云百炼（`qwen-vl-max` / `qwen-image-edit-plus`）、火山方舟（`doubao-seedream-5.0`）、OpenAI `gpt-image-1.5` 与 `Flux Kontext`。
+**A try-on and 3D-asset workflow for wig brands and stores.** A React 19 mobile try-on workbench with an operations admin, backed by a Spring Boot 3 service that routes between several image models and runs offline with seeded data.
+
+![Java 17](https://img.shields.io/badge/Java-17-ed8b00?style=flat-square)
+![Spring Boot 3](https://img.shields.io/badge/Spring_Boot-3-6db33f?style=flat-square)
+![React 19](https://img.shields.io/badge/React-19-149eca?style=flat-square)
+![License MIT](https://img.shields.io/badge/license-MIT-2563eb?style=flat-square)
+
+[Architecture](#1-全栈系统架构图agentscope-20-级全景分层架构) · [Highlights](#2-核心工程亮点与技术深度梳理) · [REST API](#4-核心-rest-api-一览) · [Quick start](#5-本地快速启动指南零数据库依赖5-分钟跑通) · [Author profile](https://github.com/wangguode)
+
+> 面向高端假发品牌与门店导购场景的 AI 虚拟试戴与三维资产编排系统。
+> 包含 **移动端小程序/H5 消费者试戴工作台 + 运营级三层资产管理后台（`ai-hairstyle-mini-program-ui`）** 与 **可插拔多模型路由 Spring Boot 3 后端（`wig-tryon-backend`）**。支持零数据库离线种子演示（`seed` 模式），并可接入阿里云百炼（`qwen-vl-max` / `qwen-image-edit-plus`）、火山方舟（`doubao-seedream-5.0`）、OpenAI `gpt-image-1.5` 与 `Flux Kontext`。
 
 ---
 
@@ -97,9 +106,9 @@ AI_MODE=seed mvn spring-boot:run
 **方式 B：接入真实大模型（阿里云百炼 / 火山方舟 / 云雾）**
 ```bash
 cd wig-tryon-backend
-cp data/demo-recording.env.example data/demo-recording.env
-# 编辑 data/demo-recording.env 填入你的 DASHSCOPE_API_KEY / ARK_API_KEY / YUNWU_API_KEY
 ./scripts/start-demo-recording.sh
+# 首次运行会生成 data/demo-recording.env（data/ 已在 .gitignore，不会进入 Git）并退出；
+# 编辑该文件，至少填入 YUNWU_API_KEY 和 DASHSCOPE_API_KEY（ARK_API_KEY 用于火山方舟），再次运行脚本
 ```
 
 ### 5.2 启动前端（`ai-hairstyle-mini-program-ui`）
@@ -108,7 +117,8 @@ cp data/demo-recording.env.example data/demo-recording.env
 cd ai-hairstyle-mini-program-ui
 npm install
 npm run dev
-# 浏览器打开 http://localhost:3000 即可体验完整试戴流程与 /admin 运营工作台
+# 浏览器打开 Vite 输出的地址（默认 http://localhost:5173）即可体验试戴流程与 /admin 运营工作台；
+# /api、/files、/admin 会代理到 http://localhost:8080 的后端
 ```
 
 ---
@@ -116,3 +126,8 @@ npm run dev
 ## 6. 开源协议（License）
 
 本项目采用 [MIT License](LICENSE) 开源。
+
+## 7. 相关项目
+
+- [StatementFlow AI](https://github.com/wangguode/statementflow-ai) · 银行对账单解析与平账
+- [作者主页](https://github.com/wangguode)
